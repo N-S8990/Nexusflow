@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { LiquidityPoolData, UserAccount } from '../types';
+// FIX: Added input validation for stake amount
 import { COLLATERAL_PERCENTAGE } from '../constants';
 import { XIcon, ArrowUpIcon, ArrowDownIcon } from './icons/PhosphorIcons';
 

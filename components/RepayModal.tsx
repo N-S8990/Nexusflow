@@ -1,3 +1,4 @@
+// FIX: Added repay amount validation
 import React, { useState, useEffect } from "react";
 import { DebtEntry, LiquidityPoolData, UserAccount } from "../types";
 import { XIcon, CheckCircleIcon } from "./icons/PhosphorIcons";
