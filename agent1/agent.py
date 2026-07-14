@@ -115,6 +115,8 @@ def get_enhanced_daily_activity_schedule(day_offset: int = 0) -> List[Dict]:
 class BankServerMonitorAgent:
     def __init__(self):
         self.producer_conf = {'bootstrap.servers': KAFKA_BROKER_URL}
+        self.producer_conf['message.timeout.ms'] = 10000
+        self.producer_conf['queue.buffering.max.ms'] = 100
         self.producer = Producer(self.producer_conf)
         logger.info(f"BankServerMonitorAgent Kafka Producer configured for brokers: {KAFKA_BROKER_URL}")
 
