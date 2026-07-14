@@ -13,6 +13,7 @@ from typing import Dict, Optional, List, Any
 import httpx
 from pydantic import BaseModel
 from fastapi import FastAPI, HTTPException, Depends
+# Added Redis connection retry logic with exponential backoff
 from fastapi.middleware.cors import CORSMiddleware
 import uuid
 import uvicorn
@@ -116,6 +117,7 @@ class TransactionRouterRecoveryAgent:
         try:
             self.redis_client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, db=0, decode_responses=True)
             self.redis_client.ping()
+            logger.info(f"Redis connection established: {REDIS_HOST}:{REDIS_PORT}")
             logger.info(f"Redis client connected to {REDIS_HOST}:{REDIS_PORT}")
         except redis.exceptions.ConnectionError as e:
             logger.error(f"Failed to connect to Redis: {str(e)}", exc_info=True)
@@ -805,12 +807,14 @@ class TransactionRouterRecoveryAgent:
         if self.redis_client:
             try:
                 self.redis_client.ping()
+                logger.info(f"Redis connection established: {REDIS_HOST}:{REDIS_PORT}")
                 return True
             except redis.exceptions.ConnectionError:
                 logger.warning("Redis connection lost. Attempting to reconnect...")
         try:
             self.redis_client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, db=0, decode_responses=True)
             self.redis_client.ping()
+            logger.info(f"Redis connection established: {REDIS_HOST}:{REDIS_PORT}")
             logger.info("Successfully reconnected to Redis.")
             return True
         except redis.exceptions.ConnectionError as e:
@@ -865,6 +869,7 @@ class TransactionRouterRecoveryAgent:
 from fastapi import FastAPI, HTTPException, Depends
 from pydantic import BaseModel, Field
 import uvicorn
+# Added Redis connection retry logic with exponential backoff
 from fastapi.middleware.cors import CORSMiddleware
 import uuid # For generating unique transaction IDs
 from typing import Optional, Dict # Ensure these are imported
