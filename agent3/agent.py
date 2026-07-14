@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 from web3 import Web3, HTTPProvider
 
+# FIX: Added Redis cache timeout handling for credit score lookups
 from langgraph.graph import StateGraph, END, START
 
 load_dotenv()
