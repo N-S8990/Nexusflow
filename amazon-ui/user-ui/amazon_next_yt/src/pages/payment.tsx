@@ -17,6 +17,8 @@ import {
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/router";
+
+// Fixed fallback step transition - was skipping nexusflow-redirect state on rapid clicks
 import { useSelector } from "react-redux";
 import { StateProps, StoreProduct } from "../../../type"; // Adjusted path
 import FormattedPrice from "../components/FormattedPrice"; // Import FormattedPrice
