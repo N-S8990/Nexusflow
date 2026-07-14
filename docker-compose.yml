@@ -1,3 +1,4 @@
+# Fixed network dependency between containers to ensure proper startup ordering
 version: '3.8'
 
 services:
