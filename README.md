@@ -1,8 +1,8 @@
-![NexusFlow Banner](https://via.placeholder.com/800x200/3B1F9E/FFFFFF?text=NexusFlow)
+![NexusFlow Banner](https://capsule-render.vercel.app/api?type=waving&color=0:3B1F9E,100:8B5CF6&height=220&section=header&text=NexusFlow&fontSize=50&fontAlignY=32&desc=Blockchain-backed%20payment%20continuity%20system&descAlignY=52&fontColor=ffffff)
 
 <div align="center">
 
-**Blockchain-backed payment continuity system** — routes transactions through liquidity pools when bank servers go down.
+**Routes transactions through liquidity pools when bank servers go down.**
 
 [![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![Solidity](https://img.shields.io/badge/Solidity-363636?style=flat&logo=solidity&logoColor=white)](https://soliditylang.org/)
